@@ -7,13 +7,13 @@
 
 import Foundation
 
-enum AuthError: LocalizedError {
+public enum AuthError: LocalizedError {
     case missingCode
     case tokenExchangeFailed
     case sessionInitFailed
     case stateMismatch
 
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .missingCode: return "MitID login finished but no authorization code was returned."
         case .tokenExchangeFailed: return "Could not exchange the authorization code for a token."

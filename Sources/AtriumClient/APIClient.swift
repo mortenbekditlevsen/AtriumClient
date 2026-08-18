@@ -1,8 +1,8 @@
 import Foundation
 
-struct MessageThread: Identifiable, Decodable {
-    let id: Int
-    let subject: String?
+public struct MessageThread: Identifiable, Decodable {
+    public let id: Int
+    public let subject: String?
 //    let latestMessage: String?
     // let starred: Bool?
 
@@ -28,14 +28,14 @@ private struct ThreadsResponse: Decodable {
     let data: Payload
 }
 
-final class APIClient {
+public final class APIClient {
     private let session: URLSession
 
-    init(session: URLSession) {
+    public init(session: URLSession) {
         self.session = session
     }
 
-    func fetchRecentThreads(limit: Int = 20) async throws -> [MessageThread] {
+    public func fetchRecentThreads(limit: Int = 20) async throws -> [MessageThread] {
         var components = URLComponents(string: AulaConfig.apiBaseURL)!
         components.queryItems = [
             .init(name: "method", value: "messaging.getThreads"),

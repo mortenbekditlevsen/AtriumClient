@@ -10,17 +10,18 @@ import Observation
 
 @MainActor
 @Observable
-final class AulaAuthManager {
-    var isLoggingIn = false
-    var isAuthenticated = false
-    var lastError: String?
+public final class AuthManager {
+    public var isLoggingIn = false
+    public var isAuthenticated = false
+    public var lastError: String?
+    public init() {}
 
     private var codeVerifier = ""
     private var state = ""
 
     /// URLSession with its own cookie jar (accepts cookies automatically),
     /// used for token exchange, session init, and all subsequent API calls.
-    let session: URLSession = {
+    public let session: URLSession = {
         let config = URLSessionConfiguration.default
         config.httpCookieAcceptPolicy = .always
         config.httpShouldSetCookies = true
@@ -28,7 +29,7 @@ final class AulaAuthManager {
     }()
 
     /// Builds the authorize URL to hand to LoginWebView.
-    func makeAuthorizeURL() -> URL {
+    public func makeAuthorizeURL() -> URL {
         codeVerifier = PKCE.makeVerifier()
         state = PKCE.randomState()
         let challenge = PKCE.challenge(for: codeVerifier)
@@ -47,7 +48,7 @@ final class AulaAuthManager {
     }
 
     /// Call from LoginWebView's onCode callback.
-    func handleAuthorizationCode(_ code: String) async {
+    public func handleAuthorizationCode(_ code: String) async {
         isLoggingIn = true
         defer { isLoggingIn = false }
 
@@ -116,7 +117,7 @@ final class AulaAuthManager {
         // from this point on, matching the library's stated security choice.
     }
 
-    func logOut() {
+    public func logOut() {
         isAuthenticated = false
         if let cookies = session.configuration.httpCookieStorage?.cookies {
             for cookie in cookies where cookie.domain.contains("aula.dk") {
